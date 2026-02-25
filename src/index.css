@@ -1,0 +1,321 @@
+@keyframes marquee-expertise {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-expertise {
+  display: inline-flex;
+  animation: marquee-expertise 55s linear infinite;
+  align-items: center;
+}
+
+.animate-marquee-expertise-reverse {
+  display: inline-flex;
+  animation: marquee-expertise 55s linear infinite reverse;
+  align-items: center;
+}
+
+@keyframes vertical-scroll-expertise {
+  0% {
+    transform: translateY(0%);
+  }
+  8% {
+    transform: translateY(0%);
+  }
+  20% {
+    transform: translateY(-100%);
+  }
+  28% {
+    transform: translateY(-100%);
+  }
+  40% {
+    transform: translateY(-200%);
+  }
+  48% {
+    transform: translateY(-200%);
+  }
+  60% {
+    transform: translateY(-300%);
+  }
+  68% {
+    transform: translateY(-300%);
+  }
+  80% {
+    transform: translateY(-400%);
+  }
+  88% {
+    transform: translateY(-400%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.animate-vertical-scroll-expertise {
+  animation: vertical-scroll-expertise 12s cubic-bezier(0.76,0,0.24,1) infinite;
+}
+@keyframes scroll-expertise {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-scroll-expertise {
+  display: inline-flex;
+  animation: scroll-expertise 18s linear infinite;
+  align-items: flex-end;
+}
+@keyframes scroll-expertise {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-scroll-expertise {
+  display: inline-block;
+  animation: scroll-expertise 18s linear infinite;
+}
+/* Custom font class for Founders Grotesk Condensed Medium */
+.font-grotesk-condensed-medium {
+  font-family: 'Founders Grotesk Condensed', sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.font-grotesk-x-condensed-medium {
+  font-family: 'Grotesk X Condensed', sans-serif;
+  font-weight: 500;
+}
+/* Custom font class for PP Editorial New Ultralight */
+.font-pp-editorial-ultralight {
+  font-family: 'PP Editorial New', serif;
+  font-weight: 200;
+  letter-spacing: -0.04em;
+}
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Founders Grotesk Condensed';
+  src: url('/fonts/Grotesk/TestFoundersGroteskCondensed-Medium-BF66175e9727e55.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Founders Grotesk';
+  src: url('/fonts/Grotesk/TestFoundersGrotesk-Medium-BF66175e9723b7a.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: url('/fonts/Neue Montreal/ppneuemontreal-bold.otf') format('opentype');
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'PP Editorial New';
+  src: url('/fonts/PP Editorial/PPEditorialNew-Ultralight.otf') format('opentype');
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Grotesk X Condensed';
+  src: url('/fonts/Grotesk/Grotesk X-Condensed-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== Custom Theme ===== */
+@theme {
+  --color-bg-primary: #F9F8F6;
+  --color-bg-secondary: #F3F4F6;
+  --color-accent: #000000;
+  --color-accent-purple: #333333;
+  --color-accent-cyan: #666666;
+  --color-text-primary: #000000;
+  --color-text-secondary: #4B5563;
+  --color-glass: rgba(255, 255, 255, 0.6);
+  --color-glass-border: rgba(0, 0, 0, 0.1);
+  --font-heading: 'Founders Grotesk', 'Founders Grotesk Condensed', sans-serif;
+  --font-body: 'PP Neue Montreal', sans-serif;
+  --font-serif: 'PP Editorial New', serif;
+}
+
+/* ===== Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* ===== Utilities ===== */
+
+.glass {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #000000, #000000, #000000);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ===== Animated Blobs ===== */
+@keyframes blob {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  25% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+
+  50% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+
+  75% {
+    transform: translate(20px, 50px) scale(1.05);
+  }
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  animation: blob 8s ease-in-out infinite;
+}
+
+.blob-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.5), transparent 70%);
+  top: -200px;
+  left: -100px;
+}
+
+.blob-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.4), transparent 70%);
+  bottom: -100px;
+  right: -100px;
+  animation-delay: -4s;
+}
+
+.blob-3 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.3), transparent 70%);
+  top: 50%;
+  left: 50%;
+  animation-delay: -2s;
+}
+
+/* ===== Section spacing ===== */
+section {
+  position: relative;
+  padding: 100px 0;
+}
+
+/* ===== Glow hover for cards ===== */
+.card-glow {
+  transition: all 0.3s ease;
+}
+
+.card-glow:hover {
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.15), 0 0 60px rgba(139, 92, 246, 0.1);
+  transform: translateY(-4px);
+}
+
+/* ===== Skill badge ===== */
+.skill-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  color: #c7d2fe;
+  transition: all 0.3s ease;
+}
+
+.skill-badge:hover {
+  background: rgba(99, 102, 241, 0.2);
+  border-color: rgba(99, 102, 241, 0.5);
+  transform: translateY(-2px);
+}
+
+/* ===== Project tech tag ===== */
+.tech-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: rgba(107, 114, 128, 0.12);
+  border: 1px solid rgba(107, 114, 128, 0.28);
+  color: #4b5563;
+}
