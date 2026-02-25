@@ -12,7 +12,7 @@ export default function Footer() {
             <div className="max-w-[1700px] mx-auto px-6 md:px-10 lg:px-16 py-10 md:py-14 lg:py-16 min-h-[75vh] flex flex-col">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 md:mb-8 text-center sm:text-left">
                     <p className="text-[11px] md:text-xs uppercase tracking-[0.22em] text-black/55">
-                        Get In Touch
+                        G
                     </p>
                     <a
                         href="mailto:kishorekumar792004@gmail.com"

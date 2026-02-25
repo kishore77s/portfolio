@@ -1,5 +1,5 @@
 
-import { motion, useScroll, useTransform, useMotionTemplate } from 'framer-motion'
+import { motion, useScroll, useTransform, useMotionTemplate, useSpring } from 'framer-motion'
 import { FiServer, FiCpu, FiCode, FiDatabase, FiLayers } from 'react-icons/fi'
 
 const expertiseItems = [
@@ -23,12 +23,18 @@ const services = []
 
 export default function Hero() {
     const { scrollY, scrollYProgress } = useScroll();
+    const HERO_SCROLL_SPRING = { stiffness: 55, damping: 24, mass: 1.4 }
+    const TITLE_SCALE_STOPS = [0, 0.55, 0.9, 1]
+    const TITLE_SCALE_VALUES = [1, 0.62, 0.62, 1]
+
+    const smoothScrollY = useSpring(scrollY, HERO_SCROLL_SPRING)
+    const smoothScrollYProgress = useSpring(scrollYProgress, HERO_SCROLL_SPRING)
 
     // Animation transformations built upon scroll position
-    const bgOpacity = useTransform(scrollY, [0, 150], [0, 0.5]);
-    const blur = useTransform(scrollY, [0, 150], [0, 32]);
-    const py = useTransform(scrollY, [0, 200], ['3rem', '1.5rem']);
-    const titleSize = useTransform(scrollYProgress, [0, 0.45, 0.85, 1], ['8vw', '5vw', '5vw', '8vw']);
+    const bgOpacity = useTransform(smoothScrollY, [0, 220], [0, 0.5]);
+    const blur = useTransform(smoothScrollY, [0, 220], [0, 32]);
+    const py = useTransform(smoothScrollY, [0, 320], ['3rem', '1.5rem']);
+    const titleScale = useTransform(smoothScrollYProgress, TITLE_SCALE_STOPS, TITLE_SCALE_VALUES);
 
     // Transparent gradient with blur-out at the end
     const background = useMotionTemplate`linear-gradient(to bottom, rgba(249, 248, 246, ${bgOpacity}) 30%, rgba(249, 248, 246, 0.01) 80%, rgba(249, 248, 246, 0) 100%)`;
@@ -67,8 +73,8 @@ export default function Hero() {
                 }}
             >
                 <motion.h2
-                    className="font-grotesk-x-condensed-medium leading-[0.85] tracking-[-2.1px] uppercase m-0"
-                    style={{ fontSize: titleSize }}
+                    className="font-grotesk-x-condensed-medium leading-[1] tracking-[0.04em] md:tracking-[-1.6px] uppercase m-0 text-[14vw] md:text-[8vw] whitespace-nowrap"
+                    style={{ scale: titleScale, transformOrigin: 'left center' }}
                 >
                     KISHORE KUMAR S
                 </motion.h2>
@@ -87,7 +93,7 @@ export default function Hero() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: '-90px' }}
                         transition={{ duration: 0.6, delay: 0.1 }}
-                        className="text-3xl md:text-4xl font-pp-editorial-ultralight text-[var(--color-text-secondary)] leading-relaxed mb-8 text-left md:text-justify"
+                        className="text-2xl md:text-4xl font-pp-editorial-ultralight text-[var(--color-text-secondary)] leading-[1.35] md:leading-relaxed mb-8 text-left md:text-justify"
                     >
                         I am a passionate <span className="text-black font-semibold">Software Engineer</span> and{' '}
                         <span className="text-black font-semibold">AI enthusiast</span> specializing in backend systems,
