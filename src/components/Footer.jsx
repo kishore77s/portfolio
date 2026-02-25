@@ -27,7 +27,6 @@ export default function Footer() {
 
                     <div className="max-w-[900px] text-center md:text-left">
                         <div className="mb-4 md:mb-6">
-                            <p className="text-[11px] md:text-xs uppercase tracking-[0.22em] text-black/55">Email</p>
                             <a
                                 href="mailto:kishorekumar792004@gmail.com"
                                 className="inline-block mt-3 text-4xl sm:text-5xl lg:text-[4.2rem] leading-[0.92] font-pp-editorial-ultralight text-black hover:text-black/75 transition-colors break-all"
